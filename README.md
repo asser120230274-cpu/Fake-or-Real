@@ -2,14 +2,16 @@
 CSE 429 Final Project, Dr. Ahmed Gomaa
 
 ## Team
-- (add names here)
+-Asser Alaa
+-Mohamed Ehab Mohamed Elsaadany
+-Hussein Youssef⁩ 
 
 ## Problem
 Input: an RGB image. Output: label {real, AI-generated}.
 
-## Papers implemented
-1. Wang et al., CVPR 2020: CNN-generated images are surprisingly easy to spot... for now
-2. Ojha et al., CVPR 2023: Towards Universal Fake Image Detectors that Generalize Across Generative Models
+## Paper implemented
+Ojha et al., CVPR 2023: Towards Universal Fake Image Detectors that Generalize
+Across Generative Models. (Single paper approved by the instructor.)
 
 ## How to run
 (to be filled)
