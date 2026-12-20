@@ -1,6 +1,0 @@
-,"released (paper, trained on full ProGAN)","ours (6,400 imgs)"
-AP,100.0,100.0
-AUC,100.0,100.0
-real_acc,99.78,99.88
-fake_acc,99.85,99.92
-acc,99.81,99.9
