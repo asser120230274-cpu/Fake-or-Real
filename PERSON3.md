@@ -24,7 +24,7 @@ The default is FAKE for sigmoid output strictly above 0.5. Use `--l2` only for a
 - `results/p3/sources.csv` records relative path, binary label, pair ID, dataset, generator, pinned file URL, source dimensions and checksums.
 - `results/p3_e2/E5.json` contains primary and control metrics, confusion matrices and model metadata. `comparison.csv` contains the CIFAKE row only if E2 metrics were supplied. The accuracy difference is external minus CIFAKE, in percentage points.
 - `by_source.csv` reports specificity on 50 photos and recall on 10 images per generator. These are class-conditional rates. The only full accuracy comparisons use both classes.
-- `predictions.csv` and `control32.csv` retain every prediction. `E6.png` and `E6_cases.csv` show up to three examples per outcome, with remaining slots allocated across available outcomes. Each score belongs to the displayed prediction. A high score can accompany an error. Scores have not been calibrated.
+- `predictions.csv` and `control32.csv` retain every prediction. `E6.png` and `E6_cases.csv` target three examples per outcome, then distribute unused slots across outcomes with remaining examples. `E6_resolution.png` shows the same scenes before and after the 32-pixel control. Each score belongs to the displayed prediction. A high score can accompany an error. Scores have not been calibrated.
 - `summary.md` gives a short quantitative interpretation. Review the images before adding visual hypotheses. If a category is absent, report its zero count. Do not substitute examples from the pilot.
 - `results/p3_pilot/` contains the separate upstream run only. Keep its figures and metrics separate from E2. The review in `reviews/` is each member's own work.
 

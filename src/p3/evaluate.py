@@ -121,6 +121,88 @@ def classify(rows, x, w, b, args):
     return result
 
 
+def display_score(score):
+    if score > 0.999:
+        return ">99.9%"
+    if score < 0.001:
+        return "<0.1%"
+    return f"{score:.1%}"
+
+
+def show_control(main, small, out, tag):
+    """Display the strongest score changes per true class, never mix conditions."""
+    import matplotlib.pyplot as plt
+
+    examples = []
+    for label in [0, 1]:
+        pairs = [(a, b) for a, b in zip(main, small) if a["label"] == label]
+        pairs.sort(
+            key=lambda ab: (
+                ab[0]["prediction"] != ab[1]["prediction"],
+                abs(ab[0]["score_fake"] - ab[1]["score_fake"]),
+            ),
+            reverse=True,
+        )
+        examples.extend(pairs[:2])
+    fig = plt.figure(figsize=(12, 8.5), facecolor="#fafaf7")
+    fig.text(
+        0.045,
+        0.93,
+        "How does resolution affect the same scene?",
+        fontsize=22,
+        fontweight="bold",
+        color="#142b40",
+    )
+    fig.text(
+        0.045,
+        0.89,
+        tag + "   /   Two examples per true class   /   Scores are uncalibrated",
+        fontsize=11,
+        color="#405469",
+    )
+    for col, (a, b) in enumerate(examples):
+        x = 0.045 + col * 0.232
+        fig.text(
+            x,
+            0.828,
+            LABEL[a["label"]] + "  /  " + a["pair_id"],
+            fontsize=11,
+            fontweight="bold",
+            color="#142b40",
+        )
+        fig.text(x, 0.8, a["generator"], fontsize=10, color="#405469")
+        with Image.open(DATA / a["path"]) as image:
+            original = image.convert("RGB")
+        low = original.resize((32, 32), Image.Resampling.BICUBIC).resize(
+            (224, 224), Image.Resampling.BICUBIC
+        )
+        for y, img, row, setting in [
+            (0.49, original, a, "224"),
+            (0.123, low, b, "32 → 224"),
+        ]:
+            ax = fig.add_axes([x, y, 0.199, 0.281])
+            ax.imshow(img)
+            ax.axis("off")
+            c = "#006557" if row["prediction"] == row["label"] else "#b03e21"
+            fig.text(
+                x,
+                y - 0.03,
+                f"{setting}   /   {LABEL[row['prediction']]}   {display_score(row['confidence'])}",
+                fontsize=10,
+                fontweight="bold",
+                color=c,
+            )
+    fig.text(
+        0.045,
+        0.035,
+        "Prediction changes are shown first, then the largest shifts in fake score. Green indicates correct labels. Red indicates errors.",
+        fontsize=9.8,
+        color="#405469",
+    )
+    fig.savefig(out / "E6_resolution.png", dpi=150)
+    plt.close(fig)
+
+
 def show_cases(records, out, tag):
     import matplotlib
 
@@ -165,7 +247,7 @@ def show_cases(records, out, tag):
         ax.axis("off")
         good = row["label"] == row["prediction"]
         color = "#006557" if good else "#b03e21"
-        title = f"{LABEL[row['label']]} → {LABEL[row['prediction']]}   {row['confidence']:.1%}"
+        title = f"{LABEL[row['label']]} → {LABEL[row['prediction']]}   {display_score(row['confidence'])}"
         fig.text(x, y - 0.018, title, fontsize=11, fontweight="bold", color=color)
         fig.text(
             x,
@@ -322,6 +404,7 @@ def run(args):
         json.dumps(summary, indent=2), encoding="utf8"
     )
     show_cases(main, out, tag)
+    show_control(main, small, out, tag)
     m = summary["primary"]
     lo, hi = m["accuracy_pair_bootstrap_95"]
     diff = summary["small32"]["accuracy"] - m["accuracy"]
