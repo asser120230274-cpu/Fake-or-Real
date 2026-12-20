@@ -1,0 +1,114 @@
+{
+  "run": "Pilot only \u00b7 original Ojha head",
+  "checkpoint_sha256": "477100745713bcc957beb2b40859536859b6483fd6301b3b9293151b194c7847",
+  "cache_sha256": "ab1500782f808694579a36665c1b4ccc493d7dd41d064a66c362de0ac3030371",
+  "encoder": {
+    "encoder": "OpenAI CLIP ViT-L/14",
+    "model_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+    "upstream": "030495aea3300a8b54c0ec37ec7fe1dd7e63c619",
+    "preprocessing": "RGB, bicubic short side 224, center crop, CLIP mean and std",
+    "control": "same crop to 32 and back to 224, bicubic, no JPEG",
+    "torch": "2.7.1",
+    "pillow": "13.0.0",
+    "device": "cpu"
+  },
+  "positive_logit": "fake",
+  "threshold": 0.5,
+  "l2": false,
+  "score": "P(fake) from sigmoid, uncalibrated",
+  "confusion_order": "rows truth, columns prediction, order real then fake",
+  "primary": {
+    "n": 100,
+    "accuracy": 0.55,
+    "accuracy_pair_bootstrap_95": [
+      0.52,
+      0.58
+    ],
+    "average_precision": 0.685781680881151,
+    "confusion_matrix": [
+      [
+        50,
+        0
+      ],
+      [
+        45,
+        5
+      ]
+    ],
+    "real_specificity": 1.0,
+    "fake_recall": 0.1,
+    "fake_precision": 1.0,
+    "fake_f1": 0.18181818181818182,
+    "false_positives": 0,
+    "false_negatives": 45
+  },
+  "small32": {
+    "n": 100,
+    "accuracy": 0.49,
+    "accuracy_pair_bootstrap_95": [
+      0.40975000000000006,
+      0.57
+    ],
+    "average_precision": 0.4882465397099781,
+    "confusion_matrix": [
+      [
+        30,
+        20
+      ],
+      [
+        31,
+        19
+      ]
+    ],
+    "real_specificity": 0.6,
+    "fake_recall": 0.38,
+    "fake_precision": 0.48717948717948717,
+    "fake_f1": 0.42696629213483145,
+    "false_positives": 20,
+    "false_negatives": 31
+  },
+  "by_source": [
+    {
+      "source": "Adobe Firefly",
+      "n": 10,
+      "correct": 0,
+      "rate": 0.0,
+      "metric": "fake recall"
+    },
+    {
+      "source": "Camera",
+      "n": 50,
+      "correct": 50,
+      "rate": 1.0,
+      "metric": "specificity"
+    },
+    {
+      "source": "DALL-E 3",
+      "n": 10,
+      "correct": 0,
+      "rate": 0.0,
+      "metric": "fake recall"
+    },
+    {
+      "source": "Midjourney v5",
+      "n": 10,
+      "correct": 0,
+      "rate": 0.0,
+      "metric": "fake recall"
+    },
+    {
+      "source": "Stable Diffusion 2",
+      "n": 10,
+      "correct": 5,
+      "rate": 0.5,
+      "metric": "fake recall"
+    },
+    {
+      "source": "Stable Diffusion XL",
+      "n": 10,
+      "correct": 0,
+      "rate": 0.0,
+      "metric": "fake recall"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+source,n,correct,rate,metric
+Adobe Firefly,10,0,0.0,fake recall
+Camera,50,50,1.0,specificity
+DALL-E 3,10,0,0.0,fake recall
+Midjourney v5,10,0,0.0,fake recall
+Stable Diffusion 2,10,5,0.5,fake recall
+Stable Diffusion XL,10,0,0.0,fake recall
