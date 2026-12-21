@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "split": "f5c479837b0d7662306177d340d00fccbbf7992245715880645c7f00299b6e88",
+  "source": "64074489e1582cd48d8eb3343e7deff454e9af2703e3a221fe34f618a3bfb252",
+  "clean": "401e55748cbdb495cfc188ef4785429b98dc191023a37b165f852495289a7b74",
+  "thresholds": "a745032f4758a9cbf50e56c0d608d2b5e01881cca1101cd8fbf6be36eb591f3f",
+  "seed": 42,
+  "replicates": 1000,
+  "chunk_size": 50,
+  "domains": [
+    "stylegan",
+    "biggan",
+    "guided",
+    "ldm_200",
+    "glide_100_27",
+    "dalle"
+  ],
+  "models": [
+    "B3",
+    "1NN",
+    "clean_42_39987",
+    "clean_123_39987",
+    "clean_2026_39987",
+    "aug_42",
+    "aug_123",
+    "aug_2026"
+  ],
+  "conditions": [
+    "clean",
+    "jpeg_95",
+    "jpeg_75",
+    "jpeg_50",
+    "jpeg_30",
+    "blur_0.5",
+    "blur_1.0",
+    "blur_2.0",
+    "scale_0.75",
+    "scale_0.50",
+    "scale_0.25"
+  ],
+  "groups": 2818,
+  "group_order_sha256": "5bc2704c22a30b870f26544578a6c977e10aea636acc5632ba02cf0f71a6152c",
+  "metrics": [
+    "AP",
+    "BA_default",
+    "BA_calibrated"
+  ],
+  "method": "Paired group bootstrap across all conditions",
+  "interval": "Pointwise percentile 95%"
+}

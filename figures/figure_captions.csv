@@ -1,0 +1,12 @@
+figure,caption
+01_seen_vs_unseen,ProGAN test AP and equal-weight macro AP across 12 unseen domains. Linear probes use seed 42.
+02_domain_heatmap,Per-domain AP for all main methods. The first row shows the seen generator. Linear probes use seed 42.
+03_data_efficiency,Unseen-domain macro AP and default BA as a function of downstream training size. Error bars show sample standard deviation across three seeds.
+04_class_recall,Equal-weight real and fake recall across unseen domains at the predetermined default decision rules. Linear probes use seed 42.
+05_bootstrap_intervals,"Point estimates and pointwise 95% percentile intervals from 1,000 paired source-group bootstrap replicates. Linear probes use seed 42."
+06_threshold_transfer,Change in unseen balanced accuracy after applying thresholds selected exclusively on ProGAN calibration.
+07_robustness_curves,Absolute corrupted AP and default BA across six unseen robustness domains. Points show three-seed means and error bars show sample standard deviation.
+08_augmentation_effect,Three-seed mean AP differences with pointwise paired 95% bootstrap intervals across six unseen domains. Positive values favor augmented CLIP.
+09_metadata_shortcuts,Median encoded bytes per pixel by class. Differences highlight potential dataset shortcuts. Image models do not receive these metadata fields directly.
+10_error_analysis,False positive and false negative rates for the seed-42 clean CLIP probe at its default threshold.
+11_confusion_matrices,"Row-normalized confusion matrices for fine-tuned ResNet-50, CLIP 1-NN, Clean CLIP and Augmented CLIP at default thresholds. Each cell is averaged equally over 12 unseen domains. Rows show true classes and columns show predictions. Linear probes use seed 42."

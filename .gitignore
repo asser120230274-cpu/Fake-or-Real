@@ -1,15 +1,38 @@
+# OS and editor artifacts
 .DS_Store
-data/*
-!data/README.md
-*.pth
-*.pt
-*.ckpt
+Thumbs.db
+.env
+
+# Python environments and caches
+.venv/
+venv/
 __pycache__/
 .ipynb_checkpoints/
-.env
-.venv/
+*.pyc
+*.pyo
+*.pyd
+*.log
 
-# Explicitly track small linear-head checkpoints (~5 KB) and dataset manifests
-!data/manifests/
-!data/manifests/*.csv
-!checkpoints/*.pth
+# Model weights, serialized classifiers, raw arrays, and dataset archives
+*.pt
+*.pth
+*.ckpt
+*.joblib
+*.npy
+*.npz
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# Local workspaces, backups, private demo examples, raw scores, and screenshots
+Original_Drive/
+Original_Notebooks/
+AUDIT_REPORTS/
+CSE429_Delivery/
+Phase4_Repo/
+demo_backup_*/
+demo_samples/
+uploads/
+demo/screenshots/
+demo/verification_results_local.json
