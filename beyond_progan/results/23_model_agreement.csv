@@ -1,0 +1,5 @@
+outcome,entries,percentage
+Both correct,14379,59.92248708118019
+CLIP correct only,6983,29.100683447241206
+CNN correct only,695,2.896316052675446
+Both incorrect,1939,8.08051341890315
