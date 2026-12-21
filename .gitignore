@@ -8,3 +8,8 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 .venv/
+
+# Explicitly track small linear-head checkpoints (~5 KB) and dataset manifests
+!data/manifests/
+!data/manifests/*.csv
+!checkpoints/*.pth
