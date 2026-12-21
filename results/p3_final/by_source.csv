@@ -1,0 +1,73 @@
+condition,model,source,n,correct,metric,rate
+native,Original,Adobe Firefly,10,9,fake_recall,0.9
+native,Original,Camera,50,33,specificity,0.66
+native,Original,DALL-E 3,10,0,fake_recall,0.0
+native,Original,Midjourney v5,10,0,fake_recall,0.0
+native,Original,Stable Diffusion 2,10,7,fake_recall,0.7
+native,Original,Stable Diffusion XL,10,2,fake_recall,0.2
+native,6.4k clean,Adobe Firefly,10,10,fake_recall,1.0
+native,6.4k clean,Camera,50,5,specificity,0.1
+native,6.4k clean,DALL-E 3,10,0,fake_recall,0.0
+native,6.4k clean,Midjourney v5,10,2,fake_recall,0.2
+native,6.4k clean,Stable Diffusion 2,10,6,fake_recall,0.6
+native,6.4k clean,Stable Diffusion XL,10,7,fake_recall,0.7
+native,40k clean,Adobe Firefly,10,10,fake_recall,1.0
+native,40k clean,Camera,50,7,specificity,0.14
+native,40k clean,DALL-E 3,10,0,fake_recall,0.0
+native,40k clean,Midjourney v5,10,2,fake_recall,0.2
+native,40k clean,Stable Diffusion 2,10,6,fake_recall,0.6
+native,40k clean,Stable Diffusion XL,10,5,fake_recall,0.5
+native,40k augmented,Adobe Firefly,10,9,fake_recall,0.9
+native,40k augmented,Camera,50,27,specificity,0.54
+native,40k augmented,DALL-E 3,10,0,fake_recall,0.0
+native,40k augmented,Midjourney v5,10,0,fake_recall,0.0
+native,40k augmented,Stable Diffusion 2,10,7,fake_recall,0.7
+native,40k augmented,Stable Diffusion XL,10,2,fake_recall,0.2
+resized,Original,Adobe Firefly,10,0,fake_recall,0.0
+resized,Original,Camera,50,50,specificity,1.0
+resized,Original,DALL-E 3,10,0,fake_recall,0.0
+resized,Original,Midjourney v5,10,0,fake_recall,0.0
+resized,Original,Stable Diffusion 2,10,5,fake_recall,0.5
+resized,Original,Stable Diffusion XL,10,0,fake_recall,0.0
+resized,6.4k clean,Adobe Firefly,10,4,fake_recall,0.4
+resized,6.4k clean,Camera,50,24,specificity,0.48
+resized,6.4k clean,DALL-E 3,10,0,fake_recall,0.0
+resized,6.4k clean,Midjourney v5,10,0,fake_recall,0.0
+resized,6.4k clean,Stable Diffusion 2,10,10,fake_recall,1.0
+resized,6.4k clean,Stable Diffusion XL,10,5,fake_recall,0.5
+resized,40k clean,Adobe Firefly,10,3,fake_recall,0.3
+resized,40k clean,Camera,50,24,specificity,0.48
+resized,40k clean,DALL-E 3,10,0,fake_recall,0.0
+resized,40k clean,Midjourney v5,10,0,fake_recall,0.0
+resized,40k clean,Stable Diffusion 2,10,9,fake_recall,0.9
+resized,40k clean,Stable Diffusion XL,10,4,fake_recall,0.4
+resized,40k augmented,Adobe Firefly,10,1,fake_recall,0.1
+resized,40k augmented,Camera,50,50,specificity,1.0
+resized,40k augmented,DALL-E 3,10,0,fake_recall,0.0
+resized,40k augmented,Midjourney v5,10,0,fake_recall,0.0
+resized,40k augmented,Stable Diffusion 2,10,5,fake_recall,0.5
+resized,40k augmented,Stable Diffusion XL,10,0,fake_recall,0.0
+small32,Original,Adobe Firefly,10,2,fake_recall,0.2
+small32,Original,Camera,50,30,specificity,0.6
+small32,Original,DALL-E 3,10,3,fake_recall,0.3
+small32,Original,Midjourney v5,10,3,fake_recall,0.3
+small32,Original,Stable Diffusion 2,10,8,fake_recall,0.8
+small32,Original,Stable Diffusion XL,10,3,fake_recall,0.3
+small32,6.4k clean,Adobe Firefly,10,10,fake_recall,1.0
+small32,6.4k clean,Camera,50,0,specificity,0.0
+small32,6.4k clean,DALL-E 3,10,10,fake_recall,1.0
+small32,6.4k clean,Midjourney v5,10,10,fake_recall,1.0
+small32,6.4k clean,Stable Diffusion 2,10,10,fake_recall,1.0
+small32,6.4k clean,Stable Diffusion XL,10,10,fake_recall,1.0
+small32,40k clean,Adobe Firefly,10,10,fake_recall,1.0
+small32,40k clean,Camera,50,0,specificity,0.0
+small32,40k clean,DALL-E 3,10,10,fake_recall,1.0
+small32,40k clean,Midjourney v5,10,10,fake_recall,1.0
+small32,40k clean,Stable Diffusion 2,10,10,fake_recall,1.0
+small32,40k clean,Stable Diffusion XL,10,10,fake_recall,1.0
+small32,40k augmented,Adobe Firefly,10,4,fake_recall,0.4
+small32,40k augmented,Camera,50,27,specificity,0.54
+small32,40k augmented,DALL-E 3,10,4,fake_recall,0.4
+small32,40k augmented,Midjourney v5,10,3,fake_recall,0.3
+small32,40k augmented,Stable Diffusion 2,10,8,fake_recall,0.8
+small32,40k augmented,Stable Diffusion XL,10,3,fake_recall,0.3

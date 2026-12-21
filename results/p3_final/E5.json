@@ -1,0 +1,645 @@
+{
+  "team_commit": "72fc9f860e0a555543f6f34b8b1fa441a99da999",
+  "authors_commit": "030495aea3300a8b54c0ec37ec7fe1dd7e63c619",
+  "clip_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+  "source_manifest_sha256": "3c2c2d2ef02eddb95b41422b59a81055f57522aeec355663ca77225bb81e6544",
+  "torch": "2.7.1",
+  "numpy": "2.5.5",
+  "primary": "native",
+  "positive": "fake",
+  "rule": "sigmoid(logit) >= 0.5",
+  "feature_l2_normalized": false,
+  "units": "Metrics are fractions. Differences use percentage points.",
+  "conditions": {
+    "native": "224 center crop from original pixels",
+    "resized": "Bicubic short side to 224, then center crop",
+    "small32": "Resized view reduced to 32 square and restored to 224"
+  },
+  "checkpoints": {
+    "Original": {
+      "file": "fc_weights.pth",
+      "sha256": "477100745713bcc957beb2b40859536859b6483fd6301b3b9293151b194c7847",
+      "training_samples": null
+    },
+    "6.4k clean": {
+      "file": "our_linear_classifier.pth",
+      "sha256": "88e91ee1bbee24bb1ed5d79bdf6779296fa35a6d3ef4be40217ba34c21222523",
+      "training_samples": 6400
+    },
+    "40k clean": {
+      "file": "our_lc_40k_clean.pth",
+      "sha256": "f9d341256829ef25c130e764b714699d8b8e655fb954ee5a64439e3cbe792af8",
+      "training_samples": 39988
+    },
+    "40k augmented": {
+      "file": "our_lc_40k_aug.pth",
+      "sha256": "dad31e4c15bc3da86a59f85e88cf81bf315d9ad8df9f94b0a58f282981969759",
+      "training_samples": 39988
+    }
+  },
+  "results": {
+    "progan": {
+      "Original": {
+        "n": 8000,
+        "accuracy": 0.998125,
+        "ap": 0.9999886285877981,
+        "roc_auc": 0.999988625,
+        "precision": 0.9977516862353235,
+        "recall": 0.9985,
+        "f1": 0.998125702861427,
+        "specificity": 0.99775,
+        "tn": 3991,
+        "fp": 9,
+        "fn": 6,
+        "tp": 3994
+      },
+      "6.4k clean": {
+        "n": 8000,
+        "accuracy": 0.999375,
+        "ap": 0.9999922091809219,
+        "roc_auc": 0.99999225,
+        "precision": 0.9987515605493134,
+        "recall": 1.0,
+        "f1": 0.9993753903810119,
+        "specificity": 0.99875,
+        "tn": 3995,
+        "fp": 5,
+        "fn": 0,
+        "tp": 4000
+      },
+      "40k clean": {
+        "n": 8000,
+        "accuracy": 0.999625,
+        "ap": 0.9999976207847152,
+        "roc_auc": 0.999997625,
+        "precision": 0.9992505620784412,
+        "recall": 1.0,
+        "f1": 0.9996251405722854,
+        "specificity": 0.99925,
+        "tn": 3997,
+        "fp": 3,
+        "fn": 0,
+        "tp": 4000
+      },
+      "40k augmented": {
+        "n": 8000,
+        "accuracy": 0.997625,
+        "ap": 0.9999854082855788,
+        "roc_auc": 0.999985375,
+        "precision": 0.9979984988741556,
+        "recall": 0.99725,
+        "f1": 0.9976241090408904,
+        "specificity": 0.998,
+        "tn": 3992,
+        "fp": 8,
+        "fn": 11,
+        "tp": 3989
+      }
+    },
+    "team_8_domains": {
+      "Original": {
+        "n": 16000,
+        "accuracy": 0.8215,
+        "ap": 0.9600222463659216,
+        "roc_auc": 0.9542280703125,
+        "precision": 0.9829140067592941,
+        "recall": 0.654375,
+        "f1": 0.7856821251688428,
+        "specificity": 0.988625,
+        "tn": 7909,
+        "fp": 91,
+        "fn": 2765,
+        "tp": 5235
+      },
+      "6.4k clean": {
+        "n": 16000,
+        "accuracy": 0.905125,
+        "ap": 0.9706883749154113,
+        "roc_auc": 0.9684299453124999,
+        "precision": 0.9323639274279616,
+        "recall": 0.873625,
+        "f1": 0.9020392359318534,
+        "specificity": 0.936625,
+        "tn": 7493,
+        "fp": 507,
+        "fn": 1011,
+        "tp": 6989
+      },
+      "40k clean": {
+        "n": 16000,
+        "accuracy": 0.919375,
+        "ap": 0.9817467189578284,
+        "roc_auc": 0.97950753125,
+        "precision": 0.9646814404432132,
+        "recall": 0.870625,
+        "f1": 0.9152431011826544,
+        "specificity": 0.968125,
+        "tn": 7745,
+        "fp": 255,
+        "fn": 1035,
+        "tp": 6965
+      },
+      "40k augmented": {
+        "n": 16000,
+        "accuracy": 0.834625,
+        "ap": 0.9577148476958945,
+        "roc_auc": 0.9513714375,
+        "precision": 0.9734701096568801,
+        "recall": 0.688,
+        "f1": 0.8062106342463747,
+        "specificity": 0.98125,
+        "tn": 7850,
+        "fp": 150,
+        "fn": 2496,
+        "tp": 5504
+      }
+    },
+    "native": {
+      "Original": {
+        "n": 100,
+        "accuracy": 0.51,
+        "ap": 0.5861344094605636,
+        "roc_auc": 0.484,
+        "precision": 0.5142857142857142,
+        "recall": 0.36,
+        "f1": 0.4235294117647059,
+        "specificity": 0.66,
+        "tn": 33,
+        "fp": 17,
+        "fn": 32,
+        "tp": 18
+      },
+      "6.4k clean": {
+        "n": 100,
+        "accuracy": 0.3,
+        "ap": 0.4077769730526349,
+        "roc_auc": 0.2588,
+        "precision": 0.35714285714285715,
+        "recall": 0.5,
+        "f1": 0.4166666666666667,
+        "specificity": 0.1,
+        "tn": 5,
+        "fp": 45,
+        "fn": 25,
+        "tp": 25
+      },
+      "40k clean": {
+        "n": 100,
+        "accuracy": 0.3,
+        "ap": 0.40412863924915277,
+        "roc_auc": 0.2548,
+        "precision": 0.3484848484848485,
+        "recall": 0.46,
+        "f1": 0.39655172413793105,
+        "specificity": 0.14,
+        "tn": 7,
+        "fp": 43,
+        "fn": 27,
+        "tp": 23
+      },
+      "40k augmented": {
+        "n": 100,
+        "accuracy": 0.45,
+        "ap": 0.5845857861601408,
+        "roc_auc": 0.4752,
+        "precision": 0.43902439024390244,
+        "recall": 0.36,
+        "f1": 0.3956043956043956,
+        "specificity": 0.54,
+        "tn": 27,
+        "fp": 23,
+        "fn": 32,
+        "tp": 18
+      }
+    },
+    "resized": {
+      "Original": {
+        "n": 100,
+        "accuracy": 0.55,
+        "ap": 0.6857816808811509,
+        "roc_auc": 0.5820000000000001,
+        "precision": 1.0,
+        "recall": 0.1,
+        "f1": 0.18181818181818182,
+        "specificity": 1.0,
+        "tn": 50,
+        "fp": 0,
+        "fn": 45,
+        "tp": 5
+      },
+      "6.4k clean": {
+        "n": 100,
+        "accuracy": 0.43,
+        "ap": 0.5515412759974923,
+        "roc_auc": 0.436,
+        "precision": 0.4222222222222222,
+        "recall": 0.38,
+        "f1": 0.4,
+        "specificity": 0.48,
+        "tn": 24,
+        "fp": 26,
+        "fn": 31,
+        "tp": 19
+      },
+      "40k clean": {
+        "n": 100,
+        "accuracy": 0.4,
+        "ap": 0.5308829583866035,
+        "roc_auc": 0.4012,
+        "precision": 0.38095238095238093,
+        "recall": 0.32,
+        "f1": 0.34782608695652173,
+        "specificity": 0.48,
+        "tn": 24,
+        "fp": 26,
+        "fn": 34,
+        "tp": 16
+      },
+      "40k augmented": {
+        "n": 100,
+        "accuracy": 0.56,
+        "ap": 0.6730673425721849,
+        "roc_auc": 0.5584,
+        "precision": 1.0,
+        "recall": 0.12,
+        "f1": 0.21428571428571427,
+        "specificity": 1.0,
+        "tn": 50,
+        "fp": 0,
+        "fn": 44,
+        "tp": 6
+      }
+    },
+    "small32": {
+      "Original": {
+        "n": 100,
+        "accuracy": 0.49,
+        "ap": 0.48824653970997806,
+        "roc_auc": 0.4316,
+        "precision": 0.48717948717948717,
+        "recall": 0.38,
+        "f1": 0.42696629213483145,
+        "specificity": 0.6,
+        "tn": 30,
+        "fp": 20,
+        "fn": 31,
+        "tp": 19
+      },
+      "6.4k clean": {
+        "n": 100,
+        "accuracy": 0.5,
+        "ap": 0.4750687610197906,
+        "roc_auc": 0.402,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "specificity": 0.0,
+        "tn": 0,
+        "fp": 50,
+        "fn": 0,
+        "tp": 50
+      },
+      "40k clean": {
+        "n": 100,
+        "accuracy": 0.5,
+        "ap": 0.4621603632050258,
+        "roc_auc": 0.36,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "specificity": 0.0,
+        "tn": 0,
+        "fp": 50,
+        "fn": 0,
+        "tp": 50
+      },
+      "40k augmented": {
+        "n": 100,
+        "accuracy": 0.49,
+        "ap": 0.4821205008537053,
+        "roc_auc": 0.424,
+        "precision": 0.4888888888888889,
+        "recall": 0.44,
+        "f1": 0.4631578947368421,
+        "specificity": 0.54,
+        "tn": 27,
+        "fp": 23,
+        "fn": 28,
+        "tp": 22
+      }
+    }
+  },
+  "paired_bootstrap": {
+    "strata": "generator",
+    "unit": "scene pair",
+    "replicates": 10000,
+    "seed": 429,
+    "interval": "95% percentile",
+    "native": [
+      {
+        "model": "Original",
+        "accuracy_pct": 51,
+        "low_pct": 43.0,
+        "high_pct": 58.0,
+        "delta_vs_original_pp": 0,
+        "delta_low_pp": 0.0,
+        "delta_high_pp": 0.0,
+        "wins_vs_original": 0,
+        "losses_vs_original": 0
+      },
+      {
+        "model": "6.4k clean",
+        "accuracy_pct": 30,
+        "low_pct": 24.0,
+        "high_pct": 36.0,
+        "delta_vs_original_pp": -21,
+        "delta_low_pp": -30.0,
+        "delta_high_pp": -12.0,
+        "wins_vs_original": 9,
+        "losses_vs_original": 30
+      },
+      {
+        "model": "40k clean",
+        "accuracy_pct": 30,
+        "low_pct": 24.0,
+        "high_pct": 36.0,
+        "delta_vs_original_pp": -21,
+        "delta_low_pp": -30.0,
+        "delta_high_pp": -12.0,
+        "wins_vs_original": 7,
+        "losses_vs_original": 28
+      },
+      {
+        "model": "40k augmented",
+        "accuracy_pct": 45,
+        "low_pct": 37.0,
+        "high_pct": 53.0,
+        "delta_vs_original_pp": -6,
+        "delta_low_pp": -11.0,
+        "delta_high_pp": -2.0,
+        "wins_vs_original": 0,
+        "losses_vs_original": 6
+      }
+    ]
+  },
+  "comparisons": [
+    {
+      "model": "Original",
+      "progan": 0.998125,
+      "team_8_domains": 0.8215,
+      "native": 0.51,
+      "resized": 0.55,
+      "small32": 0.49,
+      "native_minus_progan_pp": -48.8125,
+      "changed_native_vs_resized": 30
+    },
+    {
+      "model": "6.4k clean",
+      "progan": 0.999375,
+      "team_8_domains": 0.905125,
+      "native": 0.3,
+      "resized": 0.43,
+      "small32": 0.5,
+      "native_minus_progan_pp": -69.9375,
+      "changed_native_vs_resized": 43
+    },
+    {
+      "model": "40k clean",
+      "progan": 0.999625,
+      "team_8_domains": 0.919375,
+      "native": 0.3,
+      "resized": 0.4,
+      "small32": 0.5,
+      "native_minus_progan_pp": -69.9625,
+      "changed_native_vs_resized": 42
+    },
+    {
+      "model": "40k augmented",
+      "progan": 0.997625,
+      "team_8_domains": 0.834625,
+      "native": 0.45,
+      "resized": 0.56,
+      "small32": 0.49,
+      "native_minus_progan_pp": -54.7625,
+      "changed_native_vs_resized": 35
+    }
+  ],
+  "native_by_source": [
+    {
+      "condition": "native",
+      "model": "Original",
+      "source": "Adobe Firefly",
+      "n": 10,
+      "correct": 9,
+      "metric": "fake_recall",
+      "rate": 0.9
+    },
+    {
+      "condition": "native",
+      "model": "Original",
+      "source": "Camera",
+      "n": 50,
+      "correct": 33,
+      "metric": "specificity",
+      "rate": 0.66
+    },
+    {
+      "condition": "native",
+      "model": "Original",
+      "source": "DALL-E 3",
+      "n": 10,
+      "correct": 0,
+      "metric": "fake_recall",
+      "rate": 0.0
+    },
+    {
+      "condition": "native",
+      "model": "Original",
+      "source": "Midjourney v5",
+      "n": 10,
+      "correct": 0,
+      "metric": "fake_recall",
+      "rate": 0.0
+    },
+    {
+      "condition": "native",
+      "model": "Original",
+      "source": "Stable Diffusion 2",
+      "n": 10,
+      "correct": 7,
+      "metric": "fake_recall",
+      "rate": 0.7
+    },
+    {
+      "condition": "native",
+      "model": "Original",
+      "source": "Stable Diffusion XL",
+      "n": 10,
+      "correct": 2,
+      "metric": "fake_recall",
+      "rate": 0.2
+    },
+    {
+      "condition": "native",
+      "model": "6.4k clean",
+      "source": "Adobe Firefly",
+      "n": 10,
+      "correct": 10,
+      "metric": "fake_recall",
+      "rate": 1.0
+    },
+    {
+      "condition": "native",
+      "model": "6.4k clean",
+      "source": "Camera",
+      "n": 50,
+      "correct": 5,
+      "metric": "specificity",
+      "rate": 0.1
+    },
+    {
+      "condition": "native",
+      "model": "6.4k clean",
+      "source": "DALL-E 3",
+      "n": 10,
+      "correct": 0,
+      "metric": "fake_recall",
+      "rate": 0.0
+    },
+    {
+      "condition": "native",
+      "model": "6.4k clean",
+      "source": "Midjourney v5",
+      "n": 10,
+      "correct": 2,
+      "metric": "fake_recall",
+      "rate": 0.2
+    },
+    {
+      "condition": "native",
+      "model": "6.4k clean",
+      "source": "Stable Diffusion 2",
+      "n": 10,
+      "correct": 6,
+      "metric": "fake_recall",
+      "rate": 0.6
+    },
+    {
+      "condition": "native",
+      "model": "6.4k clean",
+      "source": "Stable Diffusion XL",
+      "n": 10,
+      "correct": 7,
+      "metric": "fake_recall",
+      "rate": 0.7
+    },
+    {
+      "condition": "native",
+      "model": "40k clean",
+      "source": "Adobe Firefly",
+      "n": 10,
+      "correct": 10,
+      "metric": "fake_recall",
+      "rate": 1.0
+    },
+    {
+      "condition": "native",
+      "model": "40k clean",
+      "source": "Camera",
+      "n": 50,
+      "correct": 7,
+      "metric": "specificity",
+      "rate": 0.14
+    },
+    {
+      "condition": "native",
+      "model": "40k clean",
+      "source": "DALL-E 3",
+      "n": 10,
+      "correct": 0,
+      "metric": "fake_recall",
+      "rate": 0.0
+    },
+    {
+      "condition": "native",
+      "model": "40k clean",
+      "source": "Midjourney v5",
+      "n": 10,
+      "correct": 2,
+      "metric": "fake_recall",
+      "rate": 0.2
+    },
+    {
+      "condition": "native",
+      "model": "40k clean",
+      "source": "Stable Diffusion 2",
+      "n": 10,
+      "correct": 6,
+      "metric": "fake_recall",
+      "rate": 0.6
+    },
+    {
+      "condition": "native",
+      "model": "40k clean",
+      "source": "Stable Diffusion XL",
+      "n": 10,
+      "correct": 5,
+      "metric": "fake_recall",
+      "rate": 0.5
+    },
+    {
+      "condition": "native",
+      "model": "40k augmented",
+      "source": "Adobe Firefly",
+      "n": 10,
+      "correct": 9,
+      "metric": "fake_recall",
+      "rate": 0.9
+    },
+    {
+      "condition": "native",
+      "model": "40k augmented",
+      "source": "Camera",
+      "n": 50,
+      "correct": 27,
+      "metric": "specificity",
+      "rate": 0.54
+    },
+    {
+      "condition": "native",
+      "model": "40k augmented",
+      "source": "DALL-E 3",
+      "n": 10,
+      "correct": 0,
+      "metric": "fake_recall",
+      "rate": 0.0
+    },
+    {
+      "condition": "native",
+      "model": "40k augmented",
+      "source": "Midjourney v5",
+      "n": 10,
+      "correct": 0,
+      "metric": "fake_recall",
+      "rate": 0.0
+    },
+    {
+      "condition": "native",
+      "model": "40k augmented",
+      "source": "Stable Diffusion 2",
+      "n": 10,
+      "correct": 7,
+      "metric": "fake_recall",
+      "rate": 0.7
+    },
+    {
+      "condition": "native",
+      "model": "40k augmented",
+      "source": "Stable Diffusion XL",
+      "n": 10,
+      "correct": 2,
+      "metric": "fake_recall",
+      "rate": 0.2
+    }
+  ]
+}

@@ -1,57 +1,64 @@
-# Person 3 • Generalization and error analysis
+# E5 and E6 | Do the four detectors generalize?
 
-**Question.** How does a frozen CIFAKE-trained detector behave on images from other sources? Use its saved E2 head and threshold on the external set exactly once. The separate pilot uses the published Ojha head. It tests the pipeline and supplies a baseline.
+[Report](results/p3_final/E5-E6-report.pdf) · [E5 chart](results/p3_final/E5_comparison.png) · [E6 examples](results/p3_final/E6.png) · [Source manifest](results/p3/sources.csv) · [All results](results/p3_final/)
 
-## Fast path with the private bundle
+The original head correctly classified 51 of 100 external images. The best team head, trained with blur and JPEG augmentation, classified 45 correctly. All four exceeded 99.7% on the team's ProGAN test. This sample gives little evidence of reliable transfer to new sources.
 
-The local environment used Python 3.13. Open the extracted project folder. The bundle includes all 100 image crops and their frozen features. No GPU is required to evaluate a one-logit linear head. Keep the checkpoint outside Git.
+## E5 | Matched comparison
 
-1. Ask Person 1 for the exact E2 checkpoint and the official CIFAKE test metrics. Confirm OpenAI CLIP ViT-L/14 at 224 px, standard CLIP normalization, and raw visual output (768 dimensions). Confirm the label sign, feature normalization and threshold. A different encoder, center-padding policy or fine-tuned backbone requires fresh features. If only the head is available, omit the reference option until the metrics arrive.
-2. The reference JSON should include top-level `accuracy`, optionally `average_precision` or `ap`, and `n`. Supply metrics as fractions from 0 to 1. When provided, `checkpoint_sha256`, `threshold`, `positive_logit` and `l2` are checked. Preserve the team's original JSON. Make a separate reference copy if field names differ.
-3. From the folder containing this file, run the following commands with the actual file paths.
+The team's three checkpoints were trained on ProGAN. We used the clean ProGAN test as the in-domain reference. No CIFAKE-trained checkpoint or matched CIFAKE test result was available. We kept the earlier resized pilot separate.
+
+| Linear head | ProGAN accuracy | External accuracy | AP | Precision | Recall | F1 | False alarms | Missed fakes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Published Ojha | 99.81% | 51% | .586 | .514 | .360 | .424 | 17 | 32 |
+| 6.4k clean | 99.94% | 30% | .408 | .357 | .500 | .417 | 45 | 25 |
+| 40k clean | 99.96% | 30% | .404 | .348 | .460 | .397 | 43 | 27 |
+| 40k augmented | 99.76% | 45% | .585 | .439 | .360 | .396 | 23 | 32 |
+
+- **Primary input.** Take the middle 224 × 224 pixels directly from each source PNG, without resizing. Convert to RGB, scale to [0, 1], normalize with the OpenAI CLIP constants and run the frozen ViT-L/14 encoder in float32. Reuse each unnormalized 768-dimensional embedding across all four one-logit heads. Predict Fake for sigmoid scores ≥ 0.5. No threshold or weights were fitted on the external set.
+- **Cases.** We sampled 50 photo IDs using seed 429 from the sorted intersection of 999 IDs in six mirror folders. In draw order we assigned DALL-E 3, Midjourney v5, Adobe Firefly, Stable Diffusion 2 and SDXL in rotation. Each RAISE photo has a matching generated image based on a description of its scene. They share a source ID but may differ in composition. The [manifest](results/p3/sources.csv) lists original URLs, sizes and file hashes. Its rgb_sha256 column identifies the earlier resized view. The [native hashes](results/p3_final/native_pixels.csv) identify the actual E5 and E6 inputs.
+- **References.** We recomputed metrics from the team's [prediction files](https://github.com/asser120230274-cpu/Fake-or-Real/tree/72fc9f860e0a555543f6f34b8b1fa441a99da999/results/predictions) for the same 8,000 ProGAN rows and 16,000 pooled rows across eight other domains per model. External scores were computed in this experiment. The original checkpoint came from [UniversalFakeDetect](https://github.com/WisconsinAIVision/UniversalFakeDetect/tree/030495aea3300a8b54c0ec37ec7fe1dd7e63c619). Three team heads came from [checkpoints](https://github.com/asser120230274-cpu/Fake-or-Real/tree/72fc9f860e0a555543f6f34b8b1fa441a99da999/checkpoints). The 40k label refers to 39,988 training samples after deduplication.
+- **Controls.** The resized view uses bicubic short-side resizing to 224 followed by center cropping. The 32-pixel view downsamples that crop and restores it to 224. These conditions measure sensitivity to framing and interpolation. They do not reproduce CIFAKE. Resizing first gave 55%, 43%, 40% and 56% respectively. It changed 30 to 43 decisions per model. The two clean heads called every 32-pixel control image fake, scoring 50% on this balanced set.
+- **Uncertainty.** In 10,000 paired bootstrap replicates we drew ten complete scene pairs with replacement within each generator, sharing the draws across all heads. The original scored 51% (95% percentile interval 43–58%). The augmented head trailed by six percentage points (paired interval −11 to −2). Ten examples per generator limit precision. The data sources, resolution, framing and generators change together. A new source mixture may change the ranking.
+- **Why framing matters.** The same 224-square crop covers a median of 0.31% of photo pixels and 4.79% of synthetic pixels. Different amounts of scene context may affect predictions. A follow-up could use multiple fixed crops per scene and match effective scale across classes.
+
+## E6 | Qualitative analysis
+
+The [gallery](results/p3_final/E6.png) shows three unique scenes per outcome. We used a seeded ordering and rotated heads to include each model. The [case table](results/p3_final/E6_cases.csv) gives source IDs, true labels, predictions, fake scores and predicted-class scores. The displayed scores are uncalibrated. The frequency of errors in the gallery is set by design.
+
+- The original and augmented heads caught the same 18 fakes. Augmentation produced six additional false alarms relative to the original. Compared with the team's 40k clean head, the augmented model reduced false alarms from 43 to 23 while detecting five fewer fakes.
+- The 40k clean head mislabeled a blurred camera detail (r0603031et) as fake at 90.3%. The original labeled a generated DALL-E 3 balance scale (r13b45303t) as real at 99.7%. Limited context and image texture are possible explanations. The examples alone do not establish causality.
+- Every head missed all ten DALL-E 3 images, while each detected at least nine of the ten Firefly examples. On SDXL, the augmented head both detected a textured hill (r066ef803t) and missed a gear assembly (r00d161b7t). One additional correct detection changes recall for a generator by ten percentage points.
+
+## Reproduce from this branch
+
+Python 3.13, Git and curl were used. Run from the repository root. Keep the private images, feature caches and weights under the ignored data directory. Use a fresh output directory for each repeat. The reference archive below also works before this branch is merged.
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r src/p3/requirements.txt
-python src/p3/evaluate.py /path/to/E2.pth --confirm-transform --reference /path/to/E2.json
-```
-
-The default is FAKE for sigmoid output strictly above 0.5. Use `--l2` only for a head trained on unit vectors. Use `--positive real` if the logit represents REAL. The threshold is applied to the **fake** score after any sign reversal. Use `--threshold` to match a prespecified E2 threshold. The loader supports common one-output state dictionaries and loads with `weights_only=True`. Never tune on the external examples. The code refuses to use the original authors' checkpoint as E2 or overwrite a run directory. For another run, add `--output results/p3_repeat` with a fresh name.
-
-## Files for the team
-
-- `results/p3/sources.csv` records relative path, binary label, pair ID, dataset, generator, pinned file URL, source dimensions and checksums.
-- `results/p3_e2/E5.json` contains primary and control metrics, confusion matrices and model metadata. `comparison.csv` contains the CIFAKE row only if E2 metrics were supplied. The accuracy difference is external minus CIFAKE, in percentage points.
-- `by_source.csv` reports specificity on 50 photos and recall on 10 images per generator. These are class-conditional rates. The only full accuracy comparisons use both classes.
-- `predictions.csv` and `control32.csv` retain every prediction. `E6.png` and `E6_cases.csv` target three examples per outcome, then distribute unused slots across outcomes with remaining examples. `E6_resolution.png` shows the same scenes before and after the 32-pixel control. Each score belongs to the displayed prediction. A high score can accompany an error. Scores have not been calibrated.
-- `summary.md` gives a short quantitative interpretation. Review the images before adding visual hypotheses. If a category is absent, report its zero count. Do not substitute examples from the pilot.
-- `results/p3_pilot/` contains the separate upstream run only. Keep its figures and metrics separate from E2. The review in `reviews/` is each member's own work.
-
-## Study design
-
-We used Python's random seed 429 to draw 50 IDs without replacement from the sorted intersection of 999 filenames available in the six selected folders of a [pinned Synthbuster mirror](https://huggingface.co/datasets/Irma-5/Synthbuster_compressed/tree/1700f49972824b70c21eaf32fdb83ebc1989e134/orig). In draw order we cycled through DALL-E 3, Midjourney v5, Firefly, Stable Diffusion 2 and Stable Diffusion XL. Each ID links a camera photo to one generated image based on a description of that scene. The pairs are loosely related in content. They are not pixel-aligned.
-
-Both classes followed the same RGB conversion, bicubic short-side resize to 224, center crop to 224 square and lossless PNG save. These are processed views of mirror files. We used the OpenAI CLIP mean and standard deviation, extracted the unnormalized projected image token and fixed the decision rule before scoring. The auxiliary condition shrinks the same crop to 32 pixels per side and restores it to 224 with bicubic interpolation. This tests resolution sensitivity. It does not recreate the full CIFAKE JPEG pipeline.
-
-Accuracy is the fraction of correct labels. AP treats FAKE as positive and groups tied scores. The 95% accuracy interval uses 5,000 bootstrap samples of **pairs** drawn with replacement within each generator, using seed 429. The interval describes variation within this small sample design. It does not cover new generators. Subject mix, source encoding, resolution and generator all differ from CIFAKE. The comparison cannot isolate a causal generator effect.
-
-## Rebuild from the repository
-
-The repository excludes the full dataset, feature cache and model weights. Start from the repository root in the environment above. The fetcher restores only the selected files via curl and verifies source and crop hashes. The encoder uses the authors' visual transformer at the pinned revision, in float32 evaluation mode. See `src/p3/embed.py` for checksum verification. Paths below assume a new local checkout.
-
-```sh
-python src/p3/fetch.py
+python -m pip install -r src/p3/requirements.txt scikit-learn
+mkdir -p data/p3_reference
+git fetch origin main
+git archive 72fc9f860e0a555543f6f34b8b1fa441a99da999 checkpoints results/predictions | tar -x -C data/p3_reference
 git clone https://github.com/WisconsinAIVision/UniversalFakeDetect.git data/ufd
 git -C data/ufd checkout 030495aea3300a8b54c0ec37ec7fe1dd7e63c619
 curl -fL https://openaipublic.azureedge.net/clip/models/b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836/ViT-L-14.pt -o data/ViT-L-14.pt
+python src/p3/native_views.py
+python src/p3/native_embed.py data/ufd data/ViT-L-14.pt
+python src/p3/fetch.py
 python src/p3/embed.py data/ufd data/ViT-L-14.pt
-python src/p3/evaluate.py data/ufd/pretrained_weights/fc_weights.pth --pilot --output results/p3_pilot_repeat
+python src/p3/compare.py --team data/p3_reference --out results/p3_repeat
+python src/p3/figures.py results/p3_repeat
+python src/p3/verify_comparison.py results/p3_repeat --team data/p3_reference
 ```
 
-## References
+For a quick rerun, open [P3-Final.ipynb](notebooks/P3-Final.ipynb) and upload the unmodified P3-rerun-private.zip in a private Colab session. The bundle includes both crop sets, cached features, four public heads and the reference predictions. For an offline rerun, follow RUN.md inside that bundle. The full rebuild above works without the private bundle. The old P3-Colab notebook and p3_pilot folder cover the earlier single-head resized experiment only.
 
-- U. Ojha, Y. Li and Y. J. Lee, [Towards Universal Fake Image Detectors that Generalize Across Generative Models](https://arxiv.org/abs/2302.10174), CVPR 2023. [Code and head](https://github.com/WisconsinAIVision/UniversalFakeDetect/tree/030495aea3300a8b54c0ec37ec7fe1dd7e63c619).
-- Q. Bammey, [Synthbuster](https://zenodo.org/records/10066460), 2023. The fake images were generated from edited descriptions of RAISE-1k photographs.
+## Results and sources
+
+[Summary JSON](results/E5.json) mirrors the detailed run JSON. [Metrics](results/p3_final/metrics.csv) uses fractions, with Fake as the positive class. [Predictions](results/p3_final/predictions.csv) has 1,200 rows across four heads and three conditions. [Paired intervals](results/p3_final/paired_intervals.csv) uses percent and percentage points. [Source breakdown](results/p3_final/by_source.csv) shows fake recall or camera specificity.
+
+- U. Ojha, Y. Li and Y. J. Lee, [Towards Universal Fake Image Detectors that Generalize Across Generative Models](https://arxiv.org/abs/2302.10174), CVPR 2023.
+- Q. Bammey, [Synthbuster](https://zenodo.org/records/10066460), 2023. [Pinned image mirror](https://huggingface.co/datasets/Irma-5/Synthbuster_compressed/tree/1700f49972824b70c21eaf32fdb83ebc1989e134/orig).
 - D.-T. Dang-Nguyen, C. Pasquini, V. Conotter and G. Boato, [RAISE – A Raw Images Dataset for Digital Image Forensics](https://loki.disi.unitn.it/RAISE/), ACM Multimedia Systems, 2015.
-- J. J. Bird and A. Lotfi, [CIFAKE](https://arxiv.org/abs/2303.14126). The team supplies its own E2 metrics.
