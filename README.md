@@ -77,3 +77,39 @@ Member 2 ran the paper's released linear classifier (`pretrained_weights/fc_weig
 A random-guess baseline on the same images scored 51.6%.
 
 ## Repository layout
+data/        split manifests and data notes (no images)
+notebooks/   master notebook and Member 2 evaluation notebook
+src/         preparation scripts and demo code
+results/     result tables, figures, predictions (pretrained/ holds the sanity check)
+report/      final report (PDF)
+poster/      poster
+slides/      presentation slides
+reviews/     individual paper reviews
+
+## How to run
+
+> Fill the bracketed items before submission.
+
+1. **Environment.** Use a fresh Colab workspace with a GPU (a Colab Pro T4 or better was used). Install the packages in `requirements.txt`, including OpenAI CLIP (`pip install git+https://github.com/openai/CLIP.git`). The CLIP revision used begins `d05afc43`.
+2. **Data.** Download the authors' ProGAN archives, the CNNDetection test sets and the diffusion release into the workspace.
+3. **Preparation.** Run the four numbered scripts in `src/` in order: `[script names]`. Verify the pixel audit and stop on any split mismatch. *Note: the reconstructed preparation scripts still need a fresh end-to-end check.*
+4. **Master notebook** (`[branch or path]`): cells 1 to 5 lock the data and baselines, 6 to 10 fit and calibrate, 11 to 14 evaluate, 15 to 19 test robustness, and 20 to 24 export results.
+5. **Weights.** The eight trained checkpoints are in Google Drive at `CSE429/final_backup_v1/CSE429_Final_Models_v1.zip` `[share link]`. They are not stored in this repository.
+6. **Quick evaluation with the paper's weights.** See `notebooks/` (Member 2 notebook) and `results/pretrained/`.
+7. **Demo.** `[command to score one image and print real or fake]`
+
+Preprocessing: resize the shorter side to 224 pixels (bicubic), center crop 224 × 224, each encoder's own normalization. A non-negative logit means Fake.
+
+## Reproducibility notes
+
+- Reloading 18 samples from the saved checkpoints reproduced 234 of 234 default decisions and 233 of 234 calibrated decisions; one 9-NN vote changed after feature extraction.
+- The CNN used a single seed, and overlap with its pretraining cannot be ruled out.
+- An external study on 100 images from newer generators is in the report; the final benchmark heads were not scored on it.
+
+## Limitations
+
+Different training sizes, preprocessing and thresholds prevent attributing the gap to the paper to architecture alone. The 95% intervals describe these fitted models on the observed domains, not future generators.
+EOF
+git add README.md && git commit -m "Update README.md" && git push origin main
+
+
