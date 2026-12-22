@@ -1,0 +1,17 @@
+{
+  "split_sha256": "f5c479837b0d7662306177d340d00fccbbf7992245715880645c7f00299b6e88",
+  "score_sha256": "e452ca6111c6fb1a102a9b3c74989a9fc6e4fd95dc51ef8090074fda72d348ee",
+  "thresholds_sha256": "a745032f4758a9cbf50e56c0d608d2b5e01881cca1101cd8fbf6be36eb591f3f",
+  "test_entries": 31996,
+  "sensitivity_entries": 31935,
+  "unique_pixels": 25953,
+  "unseen_domains": 12,
+  "unseen_families": 8,
+  "scoring_methods": 25,
+  "primary_metric": "Equal-weight macro AP over 12 unseen domains",
+  "random_expected_BA": 0.5,
+  "test_tuning": false,
+  "bootstrap_completed": false,
+  "robustness_completed": false,
+  "status": "complete"
+}

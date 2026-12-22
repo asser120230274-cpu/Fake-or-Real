@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "split": "f5c479837b0d7662306177d340d00fccbbf7992245715880645c7f00299b6e88",
+  "scores_sha256": "e452ca6111c6fb1a102a9b3c74989a9fc6e4fd95dc51ef8090074fda72d348ee",
+  "thresholds_sha256": "a745032f4758a9cbf50e56c0d608d2b5e01881cca1101cd8fbf6be36eb591f3f",
+  "replicates": 1000,
+  "seed": 42,
+  "chunk": 50,
+  "groups": 17732,
+  "group_order_sha256": "55bc0e3da25f4e48c7dea896420dee43e9ec5414cf79f660bdabd6896dfc76c0",
+  "domains": [
+    "biggan",
+    "cyclegan",
+    "dalle",
+    "gaugan",
+    "glide_100_10",
+    "glide_100_27",
+    "glide_50_27",
+    "guided",
+    "ldm_100",
+    "ldm_200",
+    "ldm_200_cfg",
+    "stylegan"
+  ],
+  "models": [
+    "B1",
+    "B2_0.003",
+    "B3",
+    "1NN",
+    "3NN",
+    "5NN",
+    "9NN",
+    "clean_42_39987",
+    "clean_123_39987",
+    "clean_2026_39987",
+    "aug_42",
+    "aug_123",
+    "aug_2026"
+  ],
+  "method": "Paired nonparametric group bootstrap",
+  "metrics": [
+    "AP",
+    "BA_default",
+    "BA_calibrated"
+  ],
+  "interval": "Percentile 95%",
+  "averaging": "Equal-weight unseen domains",
+  "sampling_unit": "group_id"
+}

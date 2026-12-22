@@ -1,115 +1,89 @@
-cat << 'EOF' > README.md
-# Fake or Real: Beyond ProGAN
+# Beyond ProGAN
 
-CSE 429, Computer Vision and Pattern Recognition, E-JUST, Fall 2026. Instructor: Dr. Ahmed Gomaa.
+**Cross-Generator Generalization and Robustness of AI-Generated Image Detectors**
 
-**Team:** Asser Alaa (120230274) · Mohamed Ehab Mohamed Elsaadany (120230060) · Hussein Youssef (120230244)
+CSE 429 · Computer Vision and Pattern Recognition · E-JUST · Fall 2026 · Dr. Ahmed Gomaa
 
-## Problem
+Mohamed Ehab Mohamed Elsaadany · Asser Alaa · Hussein Youssef
 
-Input: an RGB image. Output: a score and a label, real or AI-generated (higher score means stronger evidence of generation).
+[**Read the report**](report/Beyond_ProGAN_Report_v2.pdf) · [Poster](poster/Beyond_ProGAN_Poster_v2.pdf) · [Slides](slides/Beyond_ProGAN_Presentation_v3.pdf) · [PowerPoint](slides/Beyond_ProGAN_Presentation_v3.pptx) · [Proposal](proposal/CSE429_Proposal.pdf)
 
-**Research question:** can a detector trained only on real images and ProGAN outputs recognize fakes from generators it has never seen?
+## Can a detector trained on ProGAN recognize images from unseen generators?
 
-## Paper implemented
+Both detectors exceeded 99.98% average precision (AP) on held-out ProGAN images. Across 12 domains unseen during downstream training, **a linear probe on frozen CLIP features reached 96.91% macro AP**. A fully fine-tuned ResNet-50 reached **79.73%** and missed 72.34% of generated images at its default threshold.
 
-Ojha, Li and Lee, *Towards Universal Fake Image Detectors That Generalize Across Generative Models*, CVPR 2023 (single paper approved by the instructor). Official code: https://github.com/WisconsinAIVision/UniversalFakeDetect
-
-This is a controlled, smaller-scale reproduction with a different training set size, preprocessing and optimization than the paper. The comparison with the paper uses the 12 domains both studies share (report, Table 2 and Table 3).
-
-## What we compared
-
-| Model | Description |
-|---|---|
-| Clean CLIP | Frozen CLIP ViT-L/14 (768 features) + linear head (769 parameters), seeds 42, 123, 2026 |
-| Augmented CLIP | Same probe, trained with flips, blur and JPEG views |
-| CLIP k-NN | Exact cosine nearest neighbor, k = 1, 3, 5, 9 |
-| ResNet-50 | Frozen ImageNet features + linear head, and a fully fine-tuned network (6 epochs, seed 42) |
-| Metadata baseline | Logistic regression on image size, aspect ratio, file format and bytes per pixel |
-
-## Data and protocol
-
-| Split | Images | Use |
-|---|---|---|
-| Train | 39,987 | Fit models |
-| Selection | 3,980 | Choose learning rates and checkpoints |
-| Calibration | 3,985 | Choose thresholds (ProGAN only) |
-| Test | 31,996 | ProGAN (8,000) + 12 unseen domains (23,996) |
-
-Sources: ProGAN training and validation archives, CNNDetection test sets and the authors' diffusion release (see the UniversalFakeDetect repository for download instructions). Duplicates were screened with decoded-pixel comparison and perceptual hashes; 48 development records were excluded and 4 duplicate test entries removed. Splits were frozen before testing.
-
-**Datasets are not stored in this repository.** Check each dataset's terms before redistributing any images.
+![Average precision on ProGAN and across 12 unseen domains](figures/01_seen_vs_unseen.png)
 
 ## Results
 
-Equal-weight means over the 12 unseen domains. Probes use seed 42; BA = balanced accuracy at the default threshold.
+Generated images are the positive class. AP measures ranking. Balanced accuracy (BA) averages real and fake recall at a fixed threshold. Each unseen domain receives equal weight. The primary comparison uses seed 42 and default decision rules.
 
-| Method | AP (%) | BA (%) |
-|---|---|---|
-| Metadata | 84.23 | 66.05 |
-| Frozen ResNet-50 | 76.43 | 66.17 |
-| Fine-tuned ResNet-50 | 79.73 | 62.82 |
-| CLIP 1-NN | 92.40 | 83.48 |
-| **Clean CLIP** | **96.91** | **89.02** |
-| Augmented CLIP | 95.40 | 83.67 |
+| Detector | ProGAN AP | Unseen AP | Unseen BA | Fake recall |
+|---|---:|---:|---:|---:|
+| Clean CLIP linear probe | 99.9998% | 96.91% | 89.02% | 82.55% |
+| Augmented CLIP linear probe | 99.9996% | 95.40% | 83.67% | 69.18% |
+| CLIP 1-NN | 99.9771% | 92.40% | 83.48% | 79.58% |
+| Fine-tuned ResNet-50 | 99.9868% | 79.73% | 62.82% | 27.66% |
+| Frozen ResNet-50 linear probe | 97.7503% | 76.43% | 66.17% | 42.47% |
+| File metadata only | 52.8713% | 84.23% | 66.05% | 51.45% |
 
-Across three seeds, clean CLIP reached **96.94% AP** and **89.18% BA**, and beat the fine-tuned ResNet-50 by 17.22 points of AP (paired 95% interval 15.74 to 18.56).
+[All nine methods](results/00_main_results_percent.csv) · [Paired comparisons](results/09_paired_model_differences.csv) · [Protocol JSONs](results/protocols/) · [Figure captions](figures/figure_captions.csv)
 
-Main findings:
+The paired AP difference was **+17.18 percentage points** (95% interval **15.70 to 18.53**). The bootstrap resampled 17,732 unseen source groups 1,000 times, keeping related entries together across models and domains. The interval conditions on the fitted models and observed domains. ResNet-50 was fine-tuned once.
 
-- Frozen CLIP features transfer far better than a fine-tuned CNN, which reached 99.99% AP on ProGAN but caught only 27.66% of unseen fakes at its default threshold.
-- High AP hides decision errors: clean CLIP missed 538 of 1,000 Guided fakes at the default cutoff, and calibrating the threshold on ProGAN did not help (BA 89.02% to 88.68%).
-- Augmentation raised AP by 1.43 points over ten corruption settings but lowered default BA by 2.72 points.
-- Metadata alone reached 84.23% AP (real files are JPEG and fakes PNG in eight non-GAN domains), so we do not claim the detectors found generation artifacts alone.
+Across [three probe seeds](results/06_seed_summary.csv), Clean CLIP averaged 96.94% AP and 89.18% BA. Even with only 400 downstream examples, the linear probe averaged 94.18% AP. These runs all used the pretrained encoder.
 
-Full tables are in `results/` and the full discussion is in `report/`.
+### Where the detectors fail
 
-### Sanity check with the paper's released weights
+- **Threshold transfer.** Clean CLIP ranked [Guided images](results/22_domain_errors.csv) at 88.50% AP but missed 538 of 1,000 generated images. Calibration on ProGAN reduced [unseen BA](results/10_threshold_transfer_intervals.csv) from 89.02% to 88.68%.
+- **Corruptions.** Across six unseen domains and ten conditions, augmentation improved mean corrupted AP by 1.43 points and reduced default BA by 2.72 points. [Paired comparisons](results/17_robustness_confidence_intervals.csv) show gains in ranking under JPEG compression and blur, with losses under resampling.
+- **Dataset bias.** In [eight domains](results/28_format_distribution.csv), real images were JPEG and generated images were PNG. File properties alone achieved 84.23% macro AP. Decoded RGB pixels can retain compression artifacts.
 
-Member 2 ran the paper's released linear classifier (`pretrained_weights/fc_weights.pth`) on a separate 2,000-image ProGAN sample (1,000 real, 1,000 fake). This is a pipeline check, not a transfer test, and is **not** part of the 12-domain table above. Outputs are in `results/pretrained/`.
+[Detector comparison](docs/Comparison.md) · [Failure analysis and limitations](docs/Discussion.md)
 
-| Condition | Accuracy |
+## Approach
+
+We implemented and extended the approach of Ojha, Li and Lee, [*Towards Universal Fake Image Detectors That Generalize Across Generative Models*](https://arxiv.org/abs/2302.10174) (CVPR 2023). We trained our own classifiers on a reduced benchmark. Architecture, pretraining and adaptation strategy differ across pipelines, so the observed gap cannot be attributed to architecture alone.
+
+| Method | Implementation |
 |---|---|
-| Clean | 99.85% |
-| JPEG quality 90 / 70 / 50 | 99.15% / 98.30% / 97.80% |
-| Gaussian blur σ = 1 / 2 / 3 | 99.50% / 96.00% / 88.90% |
+| Clean and augmented CLIP | Frozen [OpenAI CLIP](https://github.com/openai/CLIP) ViT-L/14, 768 projected features, 769 trainable linear parameters. Seeds 42, 123 and 2026. Augmented training mixes clean and cached flip, blur and JPEG views. |
+| CLIP retrieval | Exact cosine similarity on normalized embeddings. 1-NN uses the best fake similarity minus the best real similarity. For k = 3, 5 and 9 the score is the fake vote fraction. |
+| ResNet-50 | ImageNet-pretrained backbone with a frozen-feature linear probe or six epochs of full fine-tuning. |
+| Baselines | Logistic regression on file properties and constant predictions (50% BA). |
 
-A random-guess baseline on the same images scored 51.6%.
+## Data and evaluation
 
-## Repository layout
-data/        split manifests and data notes (no images)
-notebooks/   master notebook and Member 2 evaluation notebook
-src/         preparation scripts and demo code
-results/     result tables, figures, predictions (pretrained/ holds the sanity check)
-report/      final report (PDF)
-poster/      poster
-slides/      presentation slides
-reviews/     individual paper reviews
+We screened decoded pixel identities and perceptual hashes before fitting the final models. Screening excluded 48 development records, including 13 training entries. We froze model choices and thresholds before scoring the test set.
 
-## How to run
+| Split | Entries | Purpose |
+|---|---:|---|
+| Training | 39,987 | Fit classifiers and build the retrieval bank |
+| Selection | 3,980 | Select learning rates and checkpoints |
+| Calibration | 3,985 | Select thresholds on ProGAN |
+| ProGAN test | 8,000 | Evaluate in-domain performance separately |
+| Unseen test | 23,996 | Average across 12 domains from eight generator families |
 
-> Fill the bracketed items before submission.
+The 31,996 test entries contain 25,953 distinct pixel identities and 25,688 source groups. The unseen domains contain 17,996 distinct identities, including 43 real images shared with the ProGAN test set through StyleGAN. Active development and test groups are disjoint.
 
-1. **Environment.** Use a fresh Colab workspace with a GPU (a Colab Pro T4 or better was used). Install the packages in `requirements.txt`, including OpenAI CLIP (`pip install git+https://github.com/openai/CLIP.git`). The CLIP revision used begins `d05afc43`.
-2. **Data.** Download the authors' ProGAN archives, the CNNDetection test sets and the diffusion release into the workspace.
-3. **Preparation.** Run the four numbered scripts in `src/` in order: `[script names]`. Verify the pixel audit and stop on any split mismatch. *Note: the reconstructed preparation scripts still need a fresh end-to-end check.*
-4. **Master notebook** (`[branch or path]`): cells 1 to 5 lock the data and baselines, 6 to 10 fit and calibrate, 11 to 14 evaluate, 15 to 19 test robustness, and 20 to 24 export results.
-5. **Weights.** The eight trained checkpoints are in Google Drive at `CSE429/final_backup_v1/CSE429_Final_Models_v1.zip` `[share link]`. They are not stored in this repository.
-6. **Quick evaluation with the paper's weights.** See `notebooks/` (Member 2 notebook) and `results/pretrained/`.
-7. **Demo.** `[command to score one image and print real or fake]`
+The [robustness study](results/protocols/robustness_protocol.json) applied ten corruptions to 3,500 entries across seven domains. The primary contrasts use 3,000 entries from six unseen domains (2,818 groups). ProGAN is reported separately.
 
-Preprocessing: resize the shorter side to 224 pixels (bicubic), center crop 224 × 224, each encoder's own normalization. A non-negative logit means Fake.
+## Inspect or reproduce the study
 
-## Reproducibility notes
+- **Review without a GPU.** Browse the [29 aggregate tables](results/), [figures](figures/) and [master notebook](notebooks/CSE429_Beyond_ProGAN_GPU.ipynb). The notebook contains the research code with outputs removed.
+- **Colab experiment.** Training used an NVIDIA L4. See the [recorded environment](results/protocols/environment.json), [preparation scripts](scripts/) and [reproduction guide](docs/Reproduction.md). Data sources include [CNNDetection](https://huggingface.co/datasets/sywang/CNNDetection) and [UniversalFakeDetect](https://github.com/WisconsinAIVision/UniversalFakeDetect).
+- **External assets.** A complete rerun requires prepared Drive artifacts, including the original 40k training archive. The reconstructed preparation scripts have not been validated end to end on a fresh download. Repeating the bootstrap requires per-image predictions and group IDs excluded from Git.
 
-- Reloading 18 samples from the saved checkpoints reproduced 234 of 234 default decisions and 233 of 234 calibrated decisions; one 9-NN vote changed after feature extraction.
-- The CNN used a single seed, and overlap with its pretraining cannot be ruled out.
-- An external study on 100 images from newer generators is in the report; the final benchmark heads were not scored on it.
+## Offline demo
 
-## Limitations
+The [Windows demo](demo/app.py) returns a raw score and a label for each model. It decodes one RGB image, resizes the short side to 224 pixels, takes a 224 × 224 center crop and applies model-specific normalization. A nonnegative logit predicts a generated image.
 
-Different training sizes, preprocessing and thresholds prevent attributing the gap to the paper to architecture alone. The 95% intervals describe these fitted models on the observed domains, not future generators.
-EOF
-git add README.md && git commit -m "Update README.md" && git push origin main
+Follow the [setup guide](docs/Reproduction.md) for the local model archive, CLIP weights, configuration, samples and virtual environment. [requirements.txt](requirements.txt) pins the Windows demo dependencies. A clone alone cannot perform live inference.
 
+Once configured, run from the repository root in PowerShell.
 
+```powershell
+powershell -ExecutionPolicy Bypass -File .\demo\launch_demo.ps1
+```
+
+Open `http://127.0.0.1:8000`. On an RTX 3050 Laptop GPU (4 GB), both models matched all 36 saved default decisions across 18 selected examples. This checks prediction consistency. Classification performance is measured on the held-out benchmark above.

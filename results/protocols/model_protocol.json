@@ -1,0 +1,17 @@
+{
+  "split": "f5c479837b0d7662306177d340d00fccbbf7992245715880645c7f00299b6e88",
+  "clip": "d05afc436d78f1c48dc0dbf8e5980a9d471f35f6",
+  "clip_model": "ViT-L/14",
+  "resnet": "ResNet50_Weights.IMAGENET1K_V2",
+  "geometry": "RGB short-side bicubic 224 center crop",
+  "views": "ID-seeded flip blur JPEG independently p=.5; sigma .1-2; Q50-95 subsampling 2",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "lr": 0.003,
+  "epochs": 29,
+  "batch": 512,
+  "version": 1
+}

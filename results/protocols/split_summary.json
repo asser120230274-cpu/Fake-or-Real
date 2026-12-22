@@ -1,0 +1,16 @@
+{
+  "split_sha256": "f5c479837b0d7662306177d340d00fccbbf7992245715880645c7f00299b6e88",
+  "training": 39987,
+  "selection": 3980,
+  "calibration": 3985,
+  "test_entries": 31996,
+  "unique_test_pixels": 25953,
+  "boundary_edges": 8,
+  "excluded": {
+    "exact_test": 38,
+    "possible_test_relative": 8,
+    "prior_train_review": 2
+  },
+  "sensitivity_test_entries": 31935,
+  "policy": "Keep held-out domains. Exclude development members of exact or radius-4 pHash components touching test. Candidates are not confirmed duplicates. Preserve shared test IDs across domains. Secondary analysis excludes pilot-exposed groups."
+}

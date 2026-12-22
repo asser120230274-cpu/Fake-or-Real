@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "split_sha256": "f5c479837b0d7662306177d340d00fccbbf7992245715880645c7f00299b6e88",
+  "model_protocol_sha256": "f0066a3d108ebd4a646ab5b80bf94ecf10f55ac27402244786939263407e7516",
+  "calibration_scores_sha256": "f5a3a609de321f504b46c600ed0360a33a763b8995ca04e52f5f803f0434f740",
+  "calibration_images": 3985,
+  "calibration_real": 1985,
+  "calibration_fake": 2000,
+  "objective": "Maximum balanced accuracy",
+  "tie_break": "Closest representable threshold to default",
+  "test_data_used": false,
+  "thresholds": {
+    "B1": {
+      "default": 0.0,
+      "calibrated": 0.0018474470038687988,
+      "comparison": ">="
+    },
+    "1NN": {
+      "default": 0.0,
+      "calibrated": 0.013479411602020264,
+      "comparison": ">"
+    },
+    "3NN": {
+      "default": 0.5,
+      "calibrated": 0.6666666865348816,
+      "comparison": ">"
+    },
+    "5NN": {
+      "default": 0.5,
+      "calibrated": 0.800000011920929,
+      "comparison": ">"
+    },
+    "9NN": {
+      "default": 0.5,
+      "calibrated": 0.7777777910232544,
+      "comparison": ">"
+    },
+    "B2_0.003": {
+      "default": 0.0,
+      "calibrated": -0.11556410044431686,
+      "comparison": ">="
+    },
+    "B3": {
+      "default": 0.0,
+      "calibrated": 0.0,
+      "comparison": ">="
+    },
+    "aug_123": {
+      "default": 0.0,
+      "calibrated": 0.32237750291824346,
+      "comparison": ">="
+    },
+    "aug_2026": {
+      "default": 0.0,
+      "calibrated": -0.1553249955177307,
+      "comparison": ">="
+    },
+    "aug_42": {
+      "default": 0.0,
+      "calibrated": 0.9279059767723085,
+      "comparison": ">="
+    },
+    "clean_123_10000": {
+      "default": 0.0,
+      "calibrated": -0.37378621101379395,
+      "comparison": ">="
+    },
+    "clean_123_2000": {
+      "default": 0.0,
+      "calibrated": -0.037464313209056854,
+      "comparison": ">="
+    },
+    "clean_123_20000": {
+      "default": 0.0,
+      "calibrated": 0.05052909255027772,
+      "comparison": ">="
+    },
+    "clean_123_39987": {
+      "default": 0.0,
+      "calibrated": 0.2564972639083863,
+      "comparison": ">="
+    },
+    "clean_123_400": {
+      "default": 0.0,
+      "calibrated": 0.0,
+      "comparison": ">="
+    },
+    "clean_2026_10000": {
+      "default": 0.0,
+      "calibrated": 0.0,
+      "comparison": ">="
+    },
+    "clean_2026_2000": {
+      "default": 0.0,
+      "calibrated": -0.17016655206680298,
+      "comparison": ">="
+    },
+    "clean_2026_20000": {
+      "default": 0.0,
+      "calibrated": 1.1104844808578493,
+      "comparison": ">="
+    },
+    "clean_2026_39987": {
+      "default": 0.0,
+      "calibrated": 0.6940410137176515,
+      "comparison": ">="
+    },
+    "clean_2026_400": {
+      "default": 0.0,
+      "calibrated": -0.45726048946380615,
+      "comparison": ">="
+    },
+    "clean_42_10000": {
+      "default": 0.0,
+      "calibrated": 0.2552077472209931,
+      "comparison": ">="
+    },
+    "clean_42_2000": {
+      "default": 0.0,
+      "calibrated": -0.44286400079727173,
+      "comparison": ">="
+    },
+    "clean_42_20000": {
+      "default": 0.0,
+      "calibrated": 1.0000951290130617,
+      "comparison": ">="
+    },
+    "clean_42_39987": {
+      "default": 0.0,
+      "calibrated": 0.32145285606384283,
+      "comparison": ">="
+    },
+    "clean_42_400": {
+      "default": 0.0,
+      "calibrated": -0.19016237556934357,
+      "comparison": ">="
+    }
+  }
+}

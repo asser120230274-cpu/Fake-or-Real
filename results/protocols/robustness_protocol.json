@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "split_sha256": "f5c479837b0d7662306177d340d00fccbbf7992245715880645c7f00299b6e88",
+  "source_scores_sha256": "e452ca6111c6fb1a102a9b3c74989a9fc6e4fd95dc51ef8090074fda72d348ee",
+  "thresholds_sha256": "a745032f4758a9cbf50e56c0d608d2b5e01881cca1101cd8fbf6be36eb591f3f",
+  "model_protocol_sha256": "f0066a3d108ebd4a646ab5b80bf94ecf10f55ac27402244786939263407e7516",
+  "manifest_sha256": "c3dd33a02d93aadb3de6f5dcbaf84a7bafb4b4ca090fdfca5ada5889392b1844",
+  "seed": 42,
+  "sampling": "SHA256 rank within domain and label",
+  "entries": 3500,
+  "unique_pixels": 3317,
+  "per_domain_per_class": 250,
+  "domains": [
+    "progan",
+    "stylegan",
+    "biggan",
+    "guided",
+    "ldm_200",
+    "glide_100_27",
+    "dalle"
+  ],
+  "models": [
+    "B3",
+    "1NN",
+    "clean_42_39987",
+    "clean_123_39987",
+    "clean_2026_39987",
+    "aug_42",
+    "aug_123",
+    "aug_2026"
+  ],
+  "primary_models": [
+    "B3",
+    "1NN",
+    "clean_42_39987",
+    "aug_42"
+  ],
+  "conditions": {
+    "jpeg_95": [
+      "jpeg",
+      95
+    ],
+    "jpeg_75": [
+      "jpeg",
+      75
+    ],
+    "jpeg_50": [
+      "jpeg",
+      50
+    ],
+    "jpeg_30": [
+      "jpeg",
+      30
+    ],
+    "blur_0.5": [
+      "blur",
+      0.5
+    ],
+    "blur_1.0": [
+      "blur",
+      1.0
+    ],
+    "blur_2.0": [
+      "blur",
+      2.0
+    ],
+    "scale_0.75": [
+      "scale",
+      0.75
+    ],
+    "scale_0.50": [
+      "scale",
+      0.5
+    ],
+    "scale_0.25": [
+      "scale",
+      0.25
+    ]
+  },
+  "jpeg_subsampling": 2,
+  "jpeg_optimize": false,
+  "blur": "Pillow GaussianBlur radius in original pixels",
+  "resampling": "Pillow bicubic downscale and restore",
+  "transformation_input": "Original decoded RGB",
+  "preprocessing": "Existing Cell 7 geometry and normalization",
+  "pillow_version": "13.0.0",
+  "batch_size": 64,
+  "primary_seed": 42,
+  "clean_reference": "Cell 11 cached predictions",
+  "effect": "Clean minus corrupted in percentage points",
+  "paired": true,
+  "test_tuning": false
+}
