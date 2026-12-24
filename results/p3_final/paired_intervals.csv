@@ -1,0 +1,5 @@
+model,accuracy_pct,low_pct,high_pct,delta_vs_original_pp,delta_low_pp,delta_high_pp,wins_vs_original,losses_vs_original
+Original,51,43.0,58.0,0,0.0,0.0,0,0
+6.4k clean,30,24.0,36.0,-21,-30.0,-12.0,9,30
+40k clean,30,24.0,36.0,-21,-30.0,-12.0,7,28
+40k augmented,45,37.0,53.0,-6,-11.0,-2.0,0,6

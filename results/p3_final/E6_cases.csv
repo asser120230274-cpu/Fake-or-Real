@@ -1,0 +1,13 @@
+condition,model,path,pair_id,generator,label,prediction,score_fake,confidence,outcome
+native,Original,0_real/r0cbdc6f8t.png,r0cbdc6f8t,Camera,0,0,0.005773933604359627,0.9942260663956404,TN
+native,6.4k clean,0_real/r0b76b82ft.png,r0b76b82ft,Camera,0,1,0.9413185119628906,0.9413185119628906,FP
+native,40k clean,1_fake/r15885978t.png,r15885978t,Stable Diffusion 2,1,1,0.9065614342689514,0.9065614342689514,TP
+native,40k augmented,1_fake/r00d161b7t.png,r00d161b7t,Stable Diffusion XL,1,0,0.14921966195106506,0.8507803380489349,FN
+native,6.4k clean,0_real/r0cde6159t.png,r0cde6159t,Camera,0,0,0.4773433208465576,0.5226566791534424,TN
+native,40k clean,0_real/r0603031et.png,r0603031et,Camera,0,1,0.9031816720962524,0.9031816720962524,FP
+native,40k augmented,1_fake/r066ef803t.png,r066ef803t,Stable Diffusion XL,1,1,0.9805347323417664,0.9805347323417664,TP
+native,Original,1_fake/r13b45303t.png,r13b45303t,DALL-E 3,1,0,0.002564059104770422,0.9974359408952296,FN
+native,40k clean,0_real/r1e8acc5ct.png,r1e8acc5ct,Camera,0,0,0.2684086263179779,0.7315913736820221,TN
+native,40k augmented,0_real/r1f48d12dt.png,r1f48d12dt,Camera,0,1,0.5848255753517151,0.5848255753517151,FP
+native,Original,1_fake/r1c028de8t.png,r1c028de8t,Adobe Firefly,1,1,0.9299154281616211,0.9299154281616211,TP
+native,6.4k clean,1_fake/r0de97473t.png,r0de97473t,Stable Diffusion XL,1,0,0.0800548568367958,0.9199451431632042,FN
